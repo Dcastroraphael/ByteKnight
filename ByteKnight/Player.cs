@@ -1,36 +1,30 @@
-using System.Collections.Generic;
-using System.Drawing;
-using System.IO;
-using System.Windows.Forms;
+namespace ByteKnight;
 
-namespace ByteKnight
+public class Player : PictureBox
 {
-    public class Player : PictureBox
+    public List<Bullet> balas { get; } = new();
+    public int Direcao { get; private set; } = 1;
+    public Rectangle Hitbox => Rectangle.FromLTRB(Left+20,Top+12,Right-17,Bottom-3);
+    public Player()
     {
-        public List<Bullet> balas { get; } = new List<Bullet>();
-        public int Direcao { get; private set; } = 1;
-
-        public void OlharPara(int direcao)
-        {
-            Direcao = direcao < 0 ? -1 : 1;
-        }
-
-        public Bullet Atirar()
-        {
-            int x = Direcao > 0 ? Right - 12 : Left - 24;
-            int y = Bottom - 50; // Alinha o projétil aos inimigos que caminham no chão.
-            Bullet bala = new Bullet(x, y, Direcao);
-            balas.Add(bala);
-            return bala;
-        }
-
-        public Player()
-        {
-            Size = new Size(160, 160);
-            SizeMode = PictureBoxSizeMode.StretchImage;
-            BackColor = Color.Transparent;
-            string caminho = Path.Combine(Application.StartupPath, "assets", "cavaleiro.png");
-            Image = Image.FromFile(caminho);
-        }
+        Size = new Size(96,96);
+        SizeMode = PictureBoxSizeMode.StretchImage;
+        BackColor = Color.Transparent;
+        Image = Assets.Get("cavaleiro.png");
+        TabStop=false;
+    }
+    public void OlharPara(int direcao)
+    {
+        int nova=direcao<0?-1:1;
+        if(nova==Direcao)return;
+        Direcao=nova;
+        Image=Direcao==1?Assets.Get("cavaleiro.png"):Assets.Variant("cavaleiro-esq","cavaleiro.png",Color.Empty,true);
+    }
+    public Bullet Atirar()
+    {
+        int x=Direcao>0?Right-12:Left-22;
+        var bala=new Bullet(x,Bottom-48,Direcao);
+        balas.Add(bala);
+        return bala;
     }
 }

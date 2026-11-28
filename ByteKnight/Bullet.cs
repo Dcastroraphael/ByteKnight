@@ -1,29 +1,21 @@
-using System.Drawing;
-using System.IO;
-using System.Windows.Forms;
+namespace ByteKnight;
 
-namespace ByteKnight
+public class Bullet : PictureBox
 {
-    public class Bullet : PictureBox
+    public int Direcao { get; }
+    public int Velocidade { get; }
+    public bool Hostil { get; }
+    public Rectangle Trajeto { get; private set; }
+    public Bullet(int x,int y,int direcao=1,bool hostil=false,int velocidade=10)
     {
-        private const int Velocidade = 10;
-        private static readonly Image ImagemProjetil = Image.FromFile(
-            Path.Combine(Application.StartupPath, "assets", "bala.png"));
-        public int Direcao { get; }
-
-        public Bullet(int x, int y, int direcao = 1)
-        {
-            Direcao = direcao < 0 ? -1 : 1;
-            Location = new Point(x, y);
-            Size = new Size(36, 24);
-            SizeMode = PictureBoxSizeMode.StretchImage;
-            BackColor = Color.Transparent;
-            Image = ImagemProjetil; // Recurso compartilhado; não pertence a cada bala.
-        }
-
-        public void Mover() => Left += Velocidade * Direcao;
-
-        public bool SaiuDaTela() => Parent != null &&
-            (Right < 0 || Left > Parent.ClientSize.Width);
+        Direcao=direcao<0?-1:1; Hostil=hostil; Velocidade=velocidade;
+        Location=new Point(x,y); Size=new Size(34,22);
+        SizeMode=PictureBoxSizeMode.StretchImage; BackColor=Color.Transparent; TabStop=false;
+        Image=hostil?Assets.Variant(Direcao<0?"bala-hostil-esq":"bala-hostil-dir","bala.png",Color.Red,Direcao<0):
+            Direcao<0?Assets.Variant("bala-esq","bala.png",Color.Empty,true):Assets.Get("bala.png");
+        Trajeto=Bounds;
     }
+    public void Mover(){Rectangle anterior=Bounds;Left+=Velocidade*Direcao;Trajeto=Rectangle.Union(anterior,Bounds);}
+    public bool SaiuDaTela(int larguraMundo)=>Right<0||Left>larguraMundo;
+    public bool SaiuDaTela()=>Parent!=null&&SaiuDaTela(Parent.ClientSize.Width);
 }

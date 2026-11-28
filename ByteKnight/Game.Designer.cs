@@ -1,4 +1,4 @@
-﻿namespace ByteKnight
+namespace ByteKnight
 {
     partial class Game
     {
@@ -37,7 +37,7 @@
             ClientSize = new Size(800, 450);
             Name = "Game";
             Text = "Byte Knight";
-            WindowState = FormWindowState.Maximized;
+            WindowState = FormWindowState.Normal;
             Load += Game_Load;
             ResumeLayout(false);
         }

@@ -1,0 +1,1 @@
+Opcional: grave narrações WAV (PCM) com nomes intro1.wav a intro4.wav, reino1.wav a reino5.wav e final.wav. O jogo usa a duração do áudio quando disponível.

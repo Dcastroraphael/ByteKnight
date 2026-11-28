@@ -1,0 +1,11 @@
+BYTEKNIGHT 2.5.1 ESCOLAR
+
+1. Extraia o pacote em uma única pasta e abra ByteKnight.slnx no Visual Studio.
+2. Compile (Ctrl+Shift+B) e execute (F5). Requer .NET 10 para Windows e desenvolvimento desktop .NET.
+3. A edição contém a base 2.5, as seis correções 2.5.1 e um easter egg original no menu.
+4. Teste o santuário (primeira ativação ou E perto da bandeira), F11, o chefe com 15 HP, Game Over, Vitória e reinício. O segredo pode ser aberto com três cliques no losango carmesim do menu.
+5. O salvamento existente permanece compatível (%LOCALAPPDATA%\ByteKnight\save.json). Uma nova partida substitui o checkpoint salvo. Faça backup do save antes dos testes se desejar preservá-lo.
+6. A narração ainda não foi gravada. Não há vídeo externo no easter egg.
+7. Envie o ZIP, o link do repositório atualizado e o relatório com evidências reais.
+
+Validação: revisão estática, sem compilação/execução neste ambiente. A edição pública será desenvolvida separadamente depois da entrega.
